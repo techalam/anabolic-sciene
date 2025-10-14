@@ -10,11 +10,7 @@ import Link from "next/link";
 export default function AnabolicLanding() {
   console.log("Products", Products);
   
-  const images = [
-    "/images/trenE250.jpeg",
-    "/images/trenMixV1.jpeg",
-    "/images/trenMixV2.jpeg",
-  ];
+  const images = Products?.slice(0,3).map((product) => product.images[0]) || [];
 
   const [current, setCurrent] = useState(1);
   const router = useRouter();
