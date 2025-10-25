@@ -3,17 +3,38 @@ import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle, Search } from "lucide-react";
 
 export default function Authenticate() {
-  const codes = ["hfag1", "hfag2", "hfag3", "hfag4", "hfag5"];
   const [input, setInput] = useState("");
   const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-  const handleCheck = () => {
+  const API_BASE =
+    "https://script.google.com/macros/s/AKfycbwlWmVGG6v9jAuTcdaCNMr_sqTnDfbVeXdTMsTJLjgSlivh-rNTpnkhqwNvlPCPcZAy/exec"; // your exec URL
+  const SECRET_KEY = "asdfghjkl"; // same as in Apps Script
+
+  const handleCheck = async () => {
     if (!input.trim()) return setResult("empty");
     const normalized = input.trim().toLowerCase();
-    if (codes.includes(normalized)) {
-      setResult("valid");
-    } else {
+
+    setLoading(true);
+    setResult(null);
+
+    try {
+      const url = `${API_BASE}?barcode=${encodeURIComponent(
+        normalized
+      )}&key=${encodeURIComponent(SECRET_KEY)}`;
+      const res = await fetch(url, { method: "GET" }); // no headers
+      const data = await res.json();
+
+      if (data.success) {
+        setResult("valid");
+      } else {
+        setResult("invalid");
+      }
+    } catch (err) {
+      console.error(err);
       setResult("invalid");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -71,7 +92,13 @@ export default function Authenticate() {
             onClick={handleCheck}
             className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 text-white font-semibold hover:shadow-lg hover:scale-105 transition-all duration-300"
           >
-            <Search size={18} /> Check
+            {loading ? (
+              "Checking..."
+            ) : (
+              <>
+                <Search size={18} /> Check
+              </>
+            )}
           </button>
         </motion.div>
 

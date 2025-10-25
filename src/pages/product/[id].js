@@ -124,8 +124,8 @@ export default function ProductDetail() {
             <div className="flex flex-col gap-4 text-zinc-700">
               <div className="flex items-center gap-3">
                 <Mail className="text-emerald-600" size={20} />
-                <a href="mailto:support@anabolic.in" className="hover:text-emerald-600 transition">
-                  support@anabolic.in
+                <a href="mailto:workinganabolic@gmail.com" className="hover:text-emerald-600 transition">
+                  workinganabolic@gmail.com
                 </a>
               </div>
               <div className="flex items-center gap-3">
